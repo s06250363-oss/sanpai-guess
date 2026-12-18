@@ -1,26 +1,582 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f3e9;
+  --foreground: #39352e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+
+/* 深い礼：通常視点 */
+@keyframes normalDeepBow {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 深い礼：お辞儀視点 */
+@keyframes bowDeep {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* 浅い礼：通常視点 */
+@keyframes normalShallowBow {
+  0% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+/* 浅い礼：お辞儀視点 */
+@keyframes bowShallow {
+  0% { opacity: 0; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes coinThrow {
+  0% {
+    transform: translate(-50%, 0) scale(1) rotateY(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  35% {
+    transform: translate(-50%, -65px) scale(0.8) rotateY(360deg);
+    opacity: 1;
+  }
+
+  65% {
+    transform: translate(-50%, -30px) scale(0.5) rotateY(720deg);
+    opacity: 0.8;
+  }
+
+  85% {
+    transform: translate(-50%, 10px) scale(0.25) rotateY(1080deg);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate(-50%, 35px) scale(0.08) rotateY(1440deg);
+    opacity: 0;
+  }
+}
+
+/* 札束本体 */
+.money-stack {
+  position: absolute;
+  width: 130px;
+  height: 60px;
+  left: -65px;
+  top: -25px;
+  animation: moneyThrow 1100ms cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+.money-bill {
+  position: absolute;
+  inset: 0;
+  background: #d4c18a;
+  border: 3px solid #927c4e;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #65512d;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 3px 0 #9b875c, 0 6px 0 #b5a174;
+}
+
+@keyframes moneyThrow {
+  0% {
+    transform: translate(0, 0) scale(1.2) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-15px, -150px) scale(1.1) rotate(-25deg);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(10px, -90px) scale(0.7) rotate(35deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 35px) scale(0.05) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+/* 飛び散る紙幣 */
+.flying-bill {
+  position: absolute;
+  width: 65px;
+  height: 30px;
+  background: #d9c99a;
+  border: 2px solid #9b875c;
+  border-radius: 3px;
+  color: #685733;
+  font-size: 9px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation-duration: 900ms;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+.bill-one {
+  animation-name: billOne;
+}
+
+.bill-two {
+  animation-name: billTwo;
+}
+
+.bill-three {
+  animation-name: billThree;
+}
+
+.bill-four {
+  animation-name: billFour;
+}
+
+@keyframes billOne {
+  0%, 35% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-65px, 35px) rotate(-150deg) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes billTwo {
+  0%, 35% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(55px, 25px) rotate(180deg) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes billThree {
+  0%, 40% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-30px, -5px) rotate(100deg) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes billFour {
+  0%, 40% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(35px, -15px) rotate(-120deg) scale(0.1);
+    opacity: 0;
+  }
+}
+
+.bill-five {
+  animation-name: billFive;
+}
+
+.bill-six {
+  animation-name: billSix;
+}
+
+.bill-seven {
+  animation-name: billSeven;
+}
+
+.bill-eight {
+  animation-name: billEight;
+}
+
+@keyframes billFive {
+  0%, 35% { transform: translate(0, 0); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translate(-100px, -50px) rotate(270deg) scale(0.05); opacity: 0; }
+}
+
+@keyframes billSix {
+  0%, 35% { transform: translate(0, 0); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translate(100px, -70px) rotate(-270deg) scale(0.05); opacity: 0; }
+}
+
+@keyframes billSeven {
+  0%, 40% { transform: translate(0, 0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translate(-120px, 60px) rotate(360deg) scale(0.05); opacity: 0; }
+}
+
+@keyframes billEight {
+  0%, 40% { transform: translate(0, 0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translate(120px, 50px) rotate(-360deg) scale(0.05); opacity: 0; }
+}
+
+@keyframes clapImage {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  45% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+
+  65% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* 鈴の揺れ */
+@keyframes suzuRing {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  12% {
+    transform: rotate(8deg);
+  }
+
+  30% {
+    transform: rotate(-7deg);
+  }
+
+  48% {
+    transform: rotate(5deg);
+  }
+
+  65% {
+    transform: rotate(-3.5deg);
+  }
+
+  82% {
+    transform: rotate(1.5deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* 手水の水面 */
+.temizu-water {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(170, 218, 224, 0.75),
+    rgba(65, 145, 160, 0.8)
+  );
+  animation: waterAppear 900ms ease-out forwards;
+}
+
+/* 波紋 */
+.temizu-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 25px;
+  height: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rippleExpand 900ms ease-out infinite;
+}
+
+.ripple-two {
+  animation-delay: 200ms;
+}
+
+.ripple-three {
+  animation-delay: 400ms;
+}
+
+/* 水滴 */
+.temizu-drop {
+  position: absolute;
+  top: 38%;
+  width: 9px;
+  height: 13px;
+  background: rgba(180, 230, 240, 0.9);
+  border-radius: 50% 50% 55% 55%;
+  animation: dropFall 650ms ease-in forwards;
+}
+
+.drop-one {
+  left: 43%;
+}
+
+.drop-two {
+  left: 50%;
+  animation-delay: 120ms;
+}
+
+.drop-three {
+  left: 57%;
+  animation-delay: 240ms;
+}
+
+/* 水流 */
+.temizu-stream {
+  position: absolute;
+  left: 50%;
+  top: 37%;
+  width: 5px;
+  height: 0;
+  background: rgba(180, 230, 240, 0.85);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: waterStream 650ms ease-in forwards;
+}
+
+/* 出現 */
+@keyframes waterAppear {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* 波紋が広がる */
+@keyframes rippleExpand {
+  0% {
+    width: 15px;
+    height: 6px;
+    opacity: 0.9;
+  }
+  100% {
+    width: 130px;
+    height: 38px;
+    opacity: 0;
+  }
+}
+
+/* 水滴が落ちる */
+@keyframes dropFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(180px) scale(0.5);
+  }
+}
+
+/* 水が流れる */
+@keyframes waterStream {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  20% {
+    height: 30px;
+    opacity: 1;
+  }
+  75% {
+    height: 100px;
+    opacity: 1;
+  }
+  100% {
+    height: 110px;
+    opacity: 0;
+  }
+}
+
+
+/* 挨拶 */
+.prayer-greeting {
+  animation: prayerGreeting 0.85s ease-in-out;
+}
+
+@keyframes prayerGreeting {
+  0% {
+    transform: translateY(20px);
+  }
+  45% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 願い事 */
+.prayer-wish {
+  animation: prayerWish 0.85s ease-in-out;
+}
+
+@keyframes prayerWish {
+  0% {
+    transform: scale(0.95);
+  }
+  35% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+
+
+.temizu-hand {
+  animation: temizuHand 0.85s ease-in-out;
+  transform-origin: bottom center;
+}
+
+@keyframes temizuHand {
+  0% {
+    transform: translateY(70px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* 手水：口をすすぐ */
+.temizu-mouth {
+  transform-origin: bottom center;
+  animation: temizuMouth 900ms ease-in-out forwards;
+}
+
+@keyframes temizuMouth {
+  0% {
+    transform: translateY(100px) scale(0.92);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  65% {
+    transform: translateY(-55px) scale(1.05);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(-55px) scale(1.05);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* 手水：柄杓を洗う */
+.temizu-ladle {
+  transform-origin: 50% 85%;
+  animation: temizuLadle 900ms ease-in-out forwards;
+}
+
+@keyframes temizuLadle {
+  0% {
+    transform: translateY(45px) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  45% {
+    transform: translateY(0) rotate(-12deg);
+  }
+
+  65% {
+    transform: translateY(0) rotate(-12deg);
+  }
+
+  85% {
+    transform: translateY(0) rotate(5deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
 }
